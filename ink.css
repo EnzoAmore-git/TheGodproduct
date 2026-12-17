@@ -1,0 +1,64 @@
+/* Keep the final layout and link targets in place throughout the reveal. */
+.hero-copy :is(.hero-status,.hero-h1,.hero-sub,.hero-btns),
+.hero .hero-stats { animation: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ink-intro .hero-h1 > [data-ink] {
+    display: inline-block;
+    position: relative;
+    animation: ink-dry 1.04s var(--delay) both;
+  }
+  .ink-intro .hero-h1 > [data-ink]::before {
+    content: attr(data-ink) / "";
+    position: absolute;
+    inset: 0;
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
+    color: transparent;
+    -webkit-text-stroke: .055em currentColor;
+    -webkit-text-stroke-color: #e4d7ff;
+    filter: url(#ink-wisp);
+    animation: ink-cloud 1.04s var(--delay) both;
+  }
+  .ink-intro .hero-h1 em[data-ink]::before { -webkit-text-stroke-color: #ab79ff; }
+  .ink-intro .hero-status { animation: mist .72s both; }
+  .ink-intro .hero-sub { animation: mist .88s .54s both; }
+  .ink-intro .hero-btns a {
+    position: relative;
+    --delay: .79s;
+    animation: mist .78s var(--delay) backwards;
+  }
+  .ink-intro .hero-btns a + a { --delay: .91s; }
+  .ink-intro .hero-btns a::before {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    border: 2px solid #ba99ff;
+    box-shadow: 0 0 9px #7c3aed;
+    filter: url(#ink-wisp);
+    animation: ink-cloud .75s var(--delay) both;
+  }
+  .ink-intro .hero-btns a:is(:hover,:focus-visible,:active)::before { display:none; }
+  .ink-intro .hero-btns a:is(:hover,:focus-visible,:active) { animation: none; }
+  .ink-intro .hero .hero-stats { animation: mist .74s .98s backwards; }
+}
+
+@keyframes ink-dry {
+  0% { opacity: 0; filter: blur(.18em); transform: translateY(.15em); color: transparent; }
+  26% { opacity: .9; filter: blur(.06em); color: transparent; }
+  56% { opacity: 1; filter: blur(.028em); transform: translateY(0); }
+  100% { opacity: 1; filter: none; transform: none; }
+}
+@keyframes ink-cloud {
+  0% { opacity: 0; transform: translateY(.14em); }
+  32% { opacity: .94; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-.32em) scale(1.05); visibility: hidden; }
+}
+@keyframes mist {
+  0% { opacity: 0; filter: blur(13px); transform: translateY(9px); }
+  43% { opacity: .75; filter: blur(3px); }
+  100% { opacity: 1; filter: none; transform: none; }
+}
